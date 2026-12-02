@@ -39,10 +39,13 @@ export default function MovieDetailPage() {
 
   return (
     <div style={{ padding: 24 }}>
-      <Link to="/movies">← Quay lại danh sách</Link>
+      {/* Trang danh sách phim của nhóm nằm ở "/" */}
+      <Link to="/">← Quay lại danh sách</Link>
 
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginTop: 16 }}>
-        {movie.posterUrl && <img src={movie.posterUrl} alt={movie.title} style={{ width: 240, borderRadius: 8 }} />}
+        {movie.posterUrl && (
+          <img src={movie.posterUrl} alt={movie.title} style={{ width: 240, borderRadius: 8 }} />
+        )}
         <div style={{ flex: 1, minWidth: 260 }}>
           <h2>{movie.title}</h2>
           <p><b>Thể loại:</b> {movie.genres?.join(", ")}</p>
@@ -74,7 +77,7 @@ export default function MovieDetailPage() {
           {showtimes.map((s) => (
             <Link
               key={s._id}
-              to={`/booking/${s._id}`}
+              to={`/showtimes/${s._id}/seats`} // route chọn ghế trong App.tsx
               style={{ border: "1px solid #999", borderRadius: 6, padding: "8px 14px", textDecoration: "none" }}
             >
               <b>{new Date(s.startTime).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</b>
