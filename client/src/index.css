@@ -36,3 +36,23 @@ body {
   padding: 4px 10px;
   cursor: pointer;
 }
+.navbar a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+/* Chế độ tối */
+[data-theme="dark"] body {
+  background: #0a0905;
+}
+
+[data-theme="dark"] #root {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Đảo ngược lần nữa để ảnh, video, trailer và thanh điều hướng giữ màu gốc */
+[data-theme="dark"] #root img,
+[data-theme="dark"] #root video,
+[data-theme="dark"] #root iframe,
+[data-theme="dark"] #root .navbar {
+  filter: invert(1) hue-rotate(180deg);
+}
