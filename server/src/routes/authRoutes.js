@@ -68,4 +68,50 @@ router.get("/me", verifyToken, async (req, res) => {
   res.json({ user: toUserJson(user) });
 });
 
+// PUT /api/auth/me - Đổi họ tên
+router.put("/me", verifyToken, async (req, res) => {
+  const { name } = req.body ?? {};
+  if (!name || !name.trim()) {
+    return res.status(400).json({ message: "Họ tên không được để trống" });
+  }
+
+  const user = await User.findById(req.user.id);
+  if (!user) {
+    return res.status(404).json({ message: "Không tìm thấy tài khoản" });
+  }
+
+  user.name = name.trim();
+  await user.save();
+  res.json({ user: toUserJson(user) });
+});
+
+// PUT /api/auth/me/password - Đổi mật khẩu
+router.put("/me/password", verifyToken, async (req, res) => {
+  const { oldPassword, newPassword } = req.body ?? {};
+  if (!oldPassword || !newPassword) {
+    return res
+      .status(400)
+      .json({ message: "Vui lòng nhập mật khẩu hiện tại và mật khẩu mới" });
+  }
+  if (newPassword.length < 6) {
+    return res
+      .status(400)
+      .json({ message: "Mật khẩu mới phải có ít nhất 6 ký tự" });
+  }
+
+  const user = await User.findById(req.user.id);
+  if (!user) {
+    return res.status(404).json({ message: "Không tìm thấy tài khoản" });
+  }
+
+  const ok = await bcrypt.compare(oldPassword, user.password);
+  if (!ok) {
+    return res.status(400).json({ message: "Mật khẩu hiện tại không đúng" });
+  }
+
+  user.password = await bcrypt.hash(newPassword, 10);
+  await user.save();
+  res.json({ message: "Đổi mật khẩu thành công" });
+});
+
 export default router;
