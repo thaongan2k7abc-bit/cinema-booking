@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const API = "http://localhost:5000/api/movies";
 
@@ -22,12 +22,15 @@ function useDebounce<T>(value: T, delay = 300) {
 }
 
 export default function MovieListPage() {
+  const [searchParams] = useSearchParams();
+
   const [movies, setMovies] = useState<Movie[]>([]);
   const [genres, setGenres] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [genre, setGenre] = useState("");
   const [date, setDate] = useState("");
-  const [status, setStatus] = useState("");
+  // Mặc định chỉ hiện phim đang chiếu; vẫn hỗ trợ /?status=coming_soon
+  const [status, setStatus] = useState(searchParams.get("status") ?? "now_showing");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -62,7 +65,7 @@ export default function MovieListPage() {
     setSearch("");
     setGenre("");
     setDate("");
-    setStatus("");
+    setStatus("now_showing");
   };
 
   return (
