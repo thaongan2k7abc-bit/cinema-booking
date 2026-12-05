@@ -11,6 +11,8 @@ import MyTicketsPage from "./pages/tickets/MyTicketsPage";
 import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
 import AdminStatsPage from "./pages/admin/AdminStatsPage";
 import AdminMoviesPage from "./pages/admin/AdminMoviesPage";
+import AdminRoomsPage from "./pages/admin/AdminRoomsPage";
+import AdminShowtimesPage from "./pages/admin/AdminShowtimesPage";
 
 export default function App() {
   return (
@@ -57,6 +59,8 @@ export default function App() {
             <Route index element={<Navigate to="stats" replace />} />
             <Route path="stats" element={<AdminStatsPage />} />
             <Route path="movies" element={<AdminMoviesPage />} />
+            <Route path="rooms" element={<AdminRoomsPage />} />
+            <Route path="showtimes" element={<AdminShowtimesPage />} />
           </Route>
           <Route path="*" element={<h2>404 - Không tìm thấy trang</h2>} />
         </Routes>

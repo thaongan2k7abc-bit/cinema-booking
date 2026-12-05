@@ -8,6 +8,8 @@ export default function AdminDashboardPage() {
       <nav className="admin-tabs">
         <NavLink to="/admin/stats">Thống kê</NavLink>
         <NavLink to="/admin/movies">Phim</NavLink>
+        <NavLink to="/admin/rooms">Phòng chiếu</NavLink>
+        <NavLink to="/admin/showtimes">Suất chiếu</NavLink>
       </nav>
       <Outlet />
     </section>
