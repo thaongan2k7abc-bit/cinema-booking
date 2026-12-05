@@ -1,3 +1,4 @@
+import Room from "../models/Room.js";
 import { Router } from "express";
 import mongoose from "mongoose";
 import Movie from "../models/Movie.js";
@@ -127,5 +128,171 @@ router.get("/stats/revenue-by-movie", async (req, res) => {
   ]);
   res.json(result);
 });
+// ----- PHÒNG CHIẾU -----
+function validateRoom(data) {
+  if (!data.name || !String(data.name).trim())
+    return "Tên phòng không được để trống";
+  const rows = Number(data.rows);
+  const seats = Number(data.seatsPerRow);
+  if (!Number.isInteger(rows) || rows < 1 || rows > 26)
+    return "Số hàng phải từ 1 đến 26";
+  if (!Number.isInteger(seats) || seats < 1 || seats > 30)
+    return "Số ghế mỗi hàng phải từ 1 đến 30";
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, rows);
+  const vip = data.vipRows ?? [];
+  if (!Array.isArray(vip) || vip.some((r) => !letters.includes(r))) {
+    return "Hàng VIP không hợp lệ (phải nằm trong các hàng của phòng)";
+  }
+  return null;
+}
 
+function pickRoom(body = {}) {
+  return {
+    name: body.name,
+    rows: Number(body.rows),
+    seatsPerRow: Number(body.seatsPerRow),
+    vipRows: body.vipRows ?? [],
+  };
+}
+
+router.get("/rooms", async (req, res) => {
+  res.json(await Room.find().sort({ name: 1 }));
+});
+
+router.post("/rooms", async (req, res) => {
+  const data = pickRoom(req.body);
+  const error = validateRoom(data);
+  if (error) return res.status(400).json({ message: error });
+  try {
+    const room = await Room.create(data);
+    res.status(201).json(room);
+  } catch (e) {
+    if (e.code === 11000)
+      return res.status(409).json({ message: "Tên phòng đã tồn tại" });
+    throw e;
+  }
+});
+
+router.put("/rooms/:id", async (req, res) => {
+  const data = pickRoom(req.body);
+  const error = validateRoom(data);
+  if (error) return res.status(400).json({ message: error });
+  try {
+    const room = await Room.findByIdAndUpdate(req.params.id, data, {
+      new: true,
+      runValidators: true,
+    });
+    if (!room) return res.status(404).json({ message: "Không tìm thấy phòng" });
+    res.json(room);
+  } catch (e) {
+    if (e.code === 11000)
+      return res.status(409).json({ message: "Tên phòng đã tồn tại" });
+    throw e;
+  }
+});
+
+router.delete("/rooms/:id", async (req, res) => {
+  if (await Showtime.exists({ room: req.params.id })) {
+    return res
+      .status(409)
+      .json({ message: "Phòng đã có suất chiếu, không thể xóa" });
+  }
+  const room = await Room.findByIdAndDelete(req.params.id);
+  if (!room) return res.status(404).json({ message: "Không tìm thấy phòng" });
+  res.json({ message: "Đã xóa phòng" });
+});
+
+// ----- SUẤT CHIẾU -----
+// Kiểm tra dữ liệu, tính giờ kết thúc, chặn trùng giờ trong cùng phòng
+async function prepareShowtime(body = {}, excludeId = null) {
+  const { movie, room, startTime, normalPrice, vipPrice } = body;
+  if (!mongoose.isValidObjectId(movie) || !mongoose.isValidObjectId(room)) {
+    return { status: 400, message: "Phim hoặc phòng không hợp lệ" };
+  }
+  const start = new Date(startTime);
+  if (Number.isNaN(start.getTime())) {
+    return { status: 400, message: "Giờ bắt đầu không hợp lệ" };
+  }
+  if (!(Number(normalPrice) > 0) || !(Number(vipPrice) > 0)) {
+    return { status: 400, message: "Giá vé phải lớn hơn 0" };
+  }
+  const [movieDoc, roomDoc] = await Promise.all([
+    Movie.findById(movie),
+    Room.findById(room),
+  ]);
+  if (!movieDoc || !roomDoc) {
+    return { status: 404, message: "Không tìm thấy phim hoặc phòng" };
+  }
+
+  const end = new Date(start.getTime() + movieDoc.duration * 60 * 1000);
+
+  // Hai suất trùng nhau
+  const filter = { room, startTime: { $lt: end }, endTime: { $gt: start } };
+  if (excludeId) filter._id = { $ne: excludeId };
+  const clash = await Showtime.findOne(filter).populate("movie", "title");
+  if (clash) {
+    return {
+      status: 409,
+      message: `${roomDoc.name} đã có suất "${clash.movie.title}" trùng giờ`,
+    };
+  }
+
+  return {
+    data: {
+      movie,
+      room,
+      startTime: start,
+      endTime: end,
+      normalPrice: Number(normalPrice),
+      vipPrice: Number(vipPrice),
+    },
+  };
+}
+
+router.get("/showtimes", async (req, res) => {
+  const list = await Showtime.find()
+    .populate("movie", "title duration")
+    .populate("room", "name")
+    .sort({ startTime: -1 });
+  res.json(list);
+});
+
+router.post("/showtimes", async (req, res) => {
+  const result = await prepareShowtime(req.body);
+  if (!result.data)
+    return res.status(result.status).json({ message: result.message });
+  const showtime = await Showtime.create(result.data);
+  res.status(201).json(showtime);
+});
+
+router.put("/showtimes/:id", async (req, res) => {
+  if (await Booking.exists({ showtime: req.params.id, status: "confirmed" })) {
+    return res
+      .status(409)
+      .json({ message: "Suất đã có người đặt vé, không thể sửa" });
+  }
+  const result = await prepareShowtime(req.body, req.params.id);
+  if (!result.data)
+    return res.status(result.status).json({ message: result.message });
+  const showtime = await Showtime.findByIdAndUpdate(
+    req.params.id,
+    result.data,
+    { new: true },
+  );
+  if (!showtime)
+    return res.status(404).json({ message: "Không tìm thấy suất chiếu" });
+  res.json(showtime);
+});
+
+router.delete("/showtimes/:id", async (req, res) => {
+  if (await Booking.exists({ showtime: req.params.id, status: "confirmed" })) {
+    return res
+      .status(409)
+      .json({ message: "Suất đã có người đặt vé, không thể xóa" });
+  }
+  const showtime = await Showtime.findByIdAndDelete(req.params.id);
+  if (!showtime)
+    return res.status(404).json({ message: "Không tìm thấy suất chiếu" });
+  res.json({ message: "Đã xóa suất chiếu" });
+});
 export default router;
