@@ -42,15 +42,28 @@ export default function MovieDetailPage() {
       {/* Trang danh sách phim của nhóm nằm ở "/" */}
       <Link to="/">← Quay lại danh sách</Link>
 
-      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginTop: 16 }}>
+      <div
+        style={{ display: "flex", gap: 24, flexWrap: "wrap", marginTop: 16 }}
+      >
         {movie.posterUrl && (
-          <img src={movie.posterUrl} alt={movie.title} style={{ width: 240, borderRadius: 8 }} />
+          <img
+            src={movie.posterUrl}
+            alt={movie.title}
+            style={{ width: 240, borderRadius: 8 }}
+          />
         )}
         <div style={{ flex: 1, minWidth: 260 }}>
           <h2>{movie.title}</h2>
-          <p><b>Thể loại:</b> {movie.genres?.join(", ")}</p>
-          <p><b>Thời lượng:</b> {movie.duration} phút</p>
-          <p><b>Trạng thái:</b> {movie.status === "coming_soon" ? "Sắp chiếu" : "Đang chiếu"}</p>
+          <p>
+            <b>Thể loại:</b> {movie.genres?.join(", ")}
+          </p>
+          <p>
+            <b>Thời lượng:</b> {movie.duration} phút
+          </p>
+          <p>
+            <b>Trạng thái:</b>{" "}
+            {movie.status === "coming_soon" ? "Sắp chiếu" : "Đang chiếu"}
+          </p>
           <p>{movie.description}</p>
         </div>
       </div>
@@ -71,18 +84,35 @@ export default function MovieDetailPage() {
 
       <div style={{ marginTop: 24 }}>
         <h3>Suất chiếu</h3>
-        <input type="date" value={date} min={today()} onChange={(e) => setDate(e.target.value)} />
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
+        <input
+          type="date"
+          value={date}
+          min={today()}
+          onChange={(e) => setDate(e.target.value)}
+        />
+        <div
+          style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}
+        >
           {showtimes.length === 0 && <p>Không có suất chiếu trong ngày này</p>}
           {showtimes.map((s) => (
             <Link
               key={s._id}
               to={`/showtimes/${s._id}/seats`} // route chọn ghế trong App.tsx
-              style={{ border: "1px solid #999", borderRadius: 6, padding: "8px 14px", textDecoration: "none" }}
+              style={{
+                border: "1px solid #999",
+                borderRadius: 6,
+                padding: "8px 14px",
+                textDecoration: "none",
+              }}
             >
-              <b>{new Date(s.startTime).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</b>
+              <b>
+                {new Date(s.startTime).toLocaleTimeString("vi-VN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </b>
               <div style={{ fontSize: 12 }}>
-                {s.room?.name} • {s.price?.toLocaleString()}đ
+                {s.room?.name} • từ {s.normalPrice?.toLocaleString("vi-VN")}đ
               </div>
             </Link>
           ))}
