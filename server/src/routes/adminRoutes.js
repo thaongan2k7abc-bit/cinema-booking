@@ -92,11 +92,38 @@ router.delete("/movies/:id", async (req, res) => {
   if (!movie) return res.status(404).json({ message: "Không tìm thấy phim" });
   res.json({ message: "Đã xóa phim" });
 });
+// ----- THỐNG KÊ DOANH THU  -----
+// Lọc theo ngày ĐẶT VÉ (định dạng YYYY-MM-DD, giờ Việt Nam)
+function buildStatsMatch(query) {
+  const match = { status: "confirmed" };
+  const range = {};
 
-// ----- THỐNG KÊ DOANH THU THEO PHIM  -----
+  if (query.from) {
+    const from = new Date(`${query.from}T00:00:00+07:00`);
+    if (Number.isNaN(from.getTime()))
+      return { error: "Ngày bắt đầu không hợp lệ" };
+    range.$gte = from;
+  }
+  if (query.to) {
+    const to = new Date(`${query.to}T23:59:59.999+07:00`);
+    if (Number.isNaN(to.getTime()))
+      return { error: "Ngày kết thúc không hợp lệ" };
+    range.$lte = to;
+  }
+  if (range.$gte && range.$lte && range.$gte > range.$lte) {
+    return { error: "Ngày bắt đầu phải trước ngày kết thúc" };
+  }
+
+  if (range.$gte || range.$lte) match.createdAt = range;
+  return { match };
+}
+
 router.get("/stats/revenue-by-movie", async (req, res) => {
+  const { match, error } = buildStatsMatch(req.query);
+  if (error) return res.status(400).json({ message: error });
+
   const result = await Booking.aggregate([
-    { $match: { status: "confirmed" } },
+    { $match: match },
     {
       $lookup: {
         from: "showtimes",
@@ -125,6 +152,31 @@ router.get("/stats/revenue-by-movie", async (req, res) => {
       },
     },
     { $sort: { revenue: -1 } },
+  ]);
+  res.json(result);
+});
+
+router.get("/stats/revenue-by-day", async (req, res) => {
+  const { match, error } = buildStatsMatch(req.query);
+  if (error) return res.status(400).json({ message: error });
+
+  const result = await Booking.aggregate([
+    { $match: match },
+    {
+      $group: {
+        _id: {
+          $dateToString: {
+            format: "%Y-%m-%d",
+            date: "$createdAt",
+            timezone: "+07:00",
+          },
+        },
+        revenue: { $sum: "$totalPrice" },
+        tickets: { $sum: { $size: "$seats" } },
+        bookings: { $sum: 1 },
+      },
+    },
+    { $sort: { _id: 1 } },
   ]);
   res.json(result);
 });
@@ -250,11 +302,26 @@ async function prepareShowtime(body = {}, excludeId = null) {
 }
 
 router.get("/showtimes", async (req, res) => {
-  const list = await Showtime.find()
-    .populate("movie", "title duration")
-    .populate("room", "name")
-    .sort({ startTime: -1 });
-  res.json(list);
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
+
+  const [items, total] = await Promise.all([
+    Showtime.find()
+      .populate("movie", "title duration")
+      .populate("room", "name")
+      .sort({ startTime: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Showtime.countDocuments(),
+  ]);
+
+  res.json({
+    items,
+    page,
+    limit,
+    total,
+    totalPages: Math.max(Math.ceil(total / limit), 1),
+  });
 });
 
 router.post("/showtimes", async (req, res) => {
