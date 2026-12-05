@@ -79,3 +79,29 @@
   background: #1f2937;
   color: #fff;
 }
+.admin-filter {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.admin-filter label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 4px;
+}
+.admin-filter input {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+.admin-filter button {
+  padding: 7px 14px;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}

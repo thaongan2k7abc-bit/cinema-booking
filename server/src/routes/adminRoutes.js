@@ -92,11 +92,38 @@ router.delete("/movies/:id", async (req, res) => {
   if (!movie) return res.status(404).json({ message: "Không tìm thấy phim" });
   res.json({ message: "Đã xóa phim" });
 });
+// ----- THỐNG KÊ DOANH THU  -----
+// Lọc theo ngày ĐẶT VÉ (định dạng YYYY-MM-DD, giờ Việt Nam)
+function buildStatsMatch(query) {
+  const match = { status: "confirmed" };
+  const range = {};
 
-// ----- THỐNG KÊ DOANH THU THEO PHIM  -----
+  if (query.from) {
+    const from = new Date(`${query.from}T00:00:00+07:00`);
+    if (Number.isNaN(from.getTime()))
+      return { error: "Ngày bắt đầu không hợp lệ" };
+    range.$gte = from;
+  }
+  if (query.to) {
+    const to = new Date(`${query.to}T23:59:59.999+07:00`);
+    if (Number.isNaN(to.getTime()))
+      return { error: "Ngày kết thúc không hợp lệ" };
+    range.$lte = to;
+  }
+  if (range.$gte && range.$lte && range.$gte > range.$lte) {
+    return { error: "Ngày bắt đầu phải trước ngày kết thúc" };
+  }
+
+  if (range.$gte || range.$lte) match.createdAt = range;
+  return { match };
+}
+
 router.get("/stats/revenue-by-movie", async (req, res) => {
+  const { match, error } = buildStatsMatch(req.query);
+  if (error) return res.status(400).json({ message: error });
+
   const result = await Booking.aggregate([
-    { $match: { status: "confirmed" } },
+    { $match: match },
     {
       $lookup: {
         from: "showtimes",
@@ -125,6 +152,31 @@ router.get("/stats/revenue-by-movie", async (req, res) => {
       },
     },
     { $sort: { revenue: -1 } },
+  ]);
+  res.json(result);
+});
+
+router.get("/stats/revenue-by-day", async (req, res) => {
+  const { match, error } = buildStatsMatch(req.query);
+  if (error) return res.status(400).json({ message: error });
+
+  const result = await Booking.aggregate([
+    { $match: match },
+    {
+      $group: {
+        _id: {
+          $dateToString: {
+            format: "%Y-%m-%d",
+            date: "$createdAt",
+            timezone: "+07:00",
+          },
+        },
+        revenue: { $sum: "$totalPrice" },
+        tickets: { $sum: { $size: "$seats" } },
+        bookings: { $sum: 1 },
+      },
+    },
+    { $sort: { _id: 1 } },
   ]);
   res.json(result);
 });
