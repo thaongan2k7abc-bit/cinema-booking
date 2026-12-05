@@ -1,3 +1,15 @@
+import { NavLink, Outlet } from "react-router-dom";
+import "./admin.css";
+
 export default function AdminDashboardPage() {
-  return <h2>Trang quản trị </h2>;
+  return (
+    <section>
+      <h2>Trang quản trị</h2>
+      <nav className="admin-tabs">
+        <NavLink to="/admin/stats">Thống kê</NavLink>
+        <NavLink to="/admin/movies">Phim</NavLink>
+      </nav>
+      <Outlet />
+    </section>
+  );
 }
