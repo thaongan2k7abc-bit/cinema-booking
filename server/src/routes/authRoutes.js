@@ -5,6 +5,7 @@ import User from "../models/User.js";
 import { verifyToken } from "../middleware/auth.js";
 
 const router = Router();
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function createToken(user) {
   return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
@@ -20,11 +21,22 @@ function toUserJson(user) {
 router.post("/register", async (req, res) => {
   const { name, email, password } = req.body ?? {};
 
-  if (!name || !email || !password) {
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    !name.trim() ||
+    !email.trim() ||
+    !password
+  ) {
     return res
       .status(400)
       .json({ message: "Vui lòng nhập đầy đủ họ tên, email và mật khẩu" });
   }
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return res.status(400).json({ message: "Email không đúng định dạng" });
+  }
+
   if (password.length < 6) {
     return res
       .status(400)
