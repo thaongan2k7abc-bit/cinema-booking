@@ -31,3 +31,51 @@
 .admin-error {
   color: #dc2626;
 }
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-form {
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+.admin-form label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.admin-table .admin-actions {
+  margin-top: 0;
+}
+.admin-head button,
+.admin-actions button {
+  padding: 6px 12px;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+.admin-actions button[type="submit"] {
+  background: #1f2937;
+  color: #fff;
+}
