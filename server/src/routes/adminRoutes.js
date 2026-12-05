@@ -302,11 +302,26 @@ async function prepareShowtime(body = {}, excludeId = null) {
 }
 
 router.get("/showtimes", async (req, res) => {
-  const list = await Showtime.find()
-    .populate("movie", "title duration")
-    .populate("room", "name")
-    .sort({ startTime: -1 });
-  res.json(list);
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
+
+  const [items, total] = await Promise.all([
+    Showtime.find()
+      .populate("movie", "title duration")
+      .populate("room", "name")
+      .sort({ startTime: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Showtime.countDocuments(),
+  ]);
+
+  res.json({
+    items,
+    page,
+    limit,
+    total,
+    totalPages: Math.max(Math.ceil(total / limit), 1),
+  });
 });
 
 router.post("/showtimes", async (req, res) => {

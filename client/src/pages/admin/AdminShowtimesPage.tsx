@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import api from "../../api/axios";
+import Pagination from "../../components/Pagination";
 import { errorMessage } from "./errorMessage";
 
 interface MovieOption {
@@ -20,6 +21,15 @@ interface ShowtimeRow {
   movie: MovieOption | null;
   room: RoomOption | null;
 }
+interface ShowtimePage {
+  items: ShowtimeRow[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+const PAGE_SIZE = 10;
 
 const EMPTY_FORM = {
   movie: "",
@@ -38,34 +48,54 @@ export default function AdminShowtimesPage() {
   const [rooms, setRooms] = useState<RoomOption[]>([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [reloadKey, setReloadKey] = useState(0);
 
+  // Tải danh sách phim và phòng cho ô chọn
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     Promise.all([
-      api.get<ShowtimeRow[]>("/admin/showtimes", { signal }),
       api.get<MovieOption[]>("/admin/movies", { signal }),
       api.get<RoomOption[]>("/admin/rooms", { signal }),
     ])
-      .then(([s, m, r]) => {
-        setShowtimes(s.data);
+      .then(([m, r]) => {
         setMovies(m.data);
         setRooms(r.data);
       })
       .catch((err) => {
         if (err.code === "ERR_CANCELED") return;
-        setError(errorMessage(err, "Không tải được dữ liệu"));
+        setError(errorMessage(err, "Không tải được danh sách phim, phòng"));
       });
     return () => controller.abort();
   }, []);
 
+  // Tải suất chiếu theo trang
+  useEffect(() => {
+    const controller = new AbortController();
+    api
+      .get<ShowtimePage>("/admin/showtimes", {
+        params: { page, limit: PAGE_SIZE },
+        signal: controller.signal,
+      })
+      .then((res) => {
+        setShowtimes(res.data.items);
+        setTotalPages(res.data.totalPages);
+        setTotal(res.data.total);
+
+        if (page > res.data.totalPages) setPage(res.data.totalPages);
+      })
+      .catch((err) => {
+        if (err.code === "ERR_CANCELED") return;
+        setError(errorMessage(err, "Không tải được suất chiếu"));
+      });
+    return () => controller.abort();
+  }, [page, reloadKey]);
+
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  async function reloadShowtimes() {
-    const res = await api.get<ShowtimeRow[]>("/admin/showtimes");
-    setShowtimes(res.data);
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -83,7 +113,8 @@ export default function AdminShowtimesPage() {
         vipPrice: Number(form.vipPrice),
       });
       setForm(EMPTY_FORM);
-      await reloadShowtimes();
+      setPage(1);
+      setReloadKey((k) => k + 1);
     } catch (err) {
       setError(errorMessage(err, "Không thêm được suất chiếu"));
     }
@@ -94,7 +125,7 @@ export default function AdminShowtimesPage() {
     setError("");
     try {
       await api.delete(`/admin/showtimes/${s._id}`);
-      setShowtimes((prev) => prev.filter((x) => x._id !== s._id));
+      setReloadKey((k) => k + 1);
     } catch (err) {
       setError(errorMessage(err, "Không xóa được suất chiếu"));
     }
@@ -161,6 +192,8 @@ export default function AdminShowtimesPage() {
 
       {error && <p className="admin-error">{error}</p>}
 
+      <p>Tổng cộng: {total} suất chiếu</p>
+
       <table className="admin-table">
         <thead>
           <tr>
@@ -189,6 +222,8 @@ export default function AdminShowtimesPage() {
           ))}
         </tbody>
       </table>
+
+      <Pagination page={page} totalPages={totalPages} onChange={setPage} />
     </div>
   );
 }
