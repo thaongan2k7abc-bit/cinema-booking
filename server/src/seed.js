@@ -75,7 +75,7 @@ const movies = await Movie.create([
   "genres": [
     "Gia đình",
     "Hài",
-    "Tình cảm"
+    "Lãng mạn"
   ],
   "duration": 95,
   "posterUrl": "https://ss-images.saostar.vn/wp700/2026/10/22/pc/1792636933184/165f694b-6e19-4e50-b1bb-dd1e82598541.png",
@@ -174,7 +174,7 @@ const movies = await Movie.create([
   {
     title: "DUNE 3: HÀNH TINH CÁT",
     description: "Gần hai thập kỷ sau khi lên ngôi, Hoàng đế Paul Atreides đối mặt hậu quả từ sự cai trị của mình. Bị ám ảnh bởi viễn cảnh Đế chế sụp đổ, Paul bị cuốn vào âm mưu hủy diệt mà trung tâm là Chani, và phải đánh đổi bằng định mệnh của những người thân yêu.",
-    genres: ["Khoa học viễn tưởng", "Hành động", "Phiêu lưu", "Sử thi", "Gỉa tưởng"],
+    genres: ["Khoa học viễn tưởng", "Hành động", "Phiêu lưu", "Sử thi"],
     duration: 120,
     posterUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnGftWMdo0TenPnDuM2NWwv2Wdxzb_PmAZrlzFophDQ&s=10",
     trailerUrl: "https://www.youtube.com/watch?v=CrDDatdCtUk",
@@ -183,7 +183,7 @@ const movies = await Movie.create([
   {
     title: "PORORO: GIẢI CỨU LÂU ĐÀI BÁNH KẸO",
     description: "Phim kể về chuyến phiêu lưu của Pororo và hội bạn thân nhằm giải cứu Giáng sinh và vương quốc bánh kẹo khỏi nguy cơ biến mất và lời nguyền socola.",
-    genres: ["Hoạt hình", "Phiêu lưu", "Gia đình", "Gỉa tưởng"],
+    genres: ["Hoạt hình", "Phiêu lưu", "Gia đình"],
     duration: 70,
     posterUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRinsWm3GisM9aRRhuEP-rgqbpv8a7W4Hmy1ZmejqusyA&s",
     trailerUrl: "https://www.youtube.com/watch?v=q_BVzkiv7Wg",
@@ -220,7 +220,8 @@ const movies = await Movie.create([
    "title": "WERWULF MA SÓI",
   "description": "Phim xoay quanh một con quái vật đe dọa sự an nguy của một gia đình và dân làng.",
   "genres": [
-    "Kinh dị"
+    "Kinh dị",
+    "Giật gân"
   ],
   "duration": 120,
   "posterUrl": "https://static-cgv.vncdn.vn/media/catalog/product/cache/1/image/c5f0a1eff4c394a251036189ccddaacd/w/e/wer_teaser_470x700.jpg",
@@ -230,7 +231,7 @@ const movies = await Movie.create([
   {
     title: "AVENGERS: NGÀY TẬN THẾ",
     description: "Doomsday theo chân những người hùng được yêu mến đến từ ba vũ trụ khác nhau, khi họ bị cuốn vào một hành trình va chạm sinh tử và phải đối mặt với một mối đe dọa mang tính sống còn chưa từng có trong lịch sử.",
-    genres: ["Hành động", "Phiêu lưu", "Khoa học giả tưởng"],
+    genres: ["Hành động", "Phiêu lưu", "Khoa học viễn tưởng"],
     duration: 150,
     posterUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTM-YNHNjM7lcDS7xKol2cmDBYu1NMnN8pR6ApP2E4y0g70Q4jRz3OYGIl&s=10",
     trailerUrl: "https://www.youtube.com/watch?v=jZMjK1Y1Fv0",
@@ -257,7 +258,7 @@ const movies = await Movie.create([
   {
     title: "BẮT CÁ BA TAY",
     description: "Phim xoay quanh Yên (Thúy Ngân) là một cô gái trẻ bất ngờ được ba người yêu cũ đồng loạt ngỏ ý nối lại tình xưa ngay sau một lần đi cầu duyên.",
-    genres: ["Hài", "Lãng mạn", "Kỳ ảo"],
+    genres: ["Hài", "Lãng mạn"],
     duration: 110,
     posterUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIerv6uljp4g8XLxIgdmTqKBghlFdtyyNMsK0l2NTE6g&s=10",
     trailerUrl: "https://www.youtube.com/watch?v=CxpE_uD2JfE",
