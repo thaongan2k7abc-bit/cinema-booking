@@ -9,7 +9,6 @@ import { verifyToken } from "../middleware/auth.js";
 const router = Router();
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-// Khóa theo từng suất chiếu để tránh 2 yêu cầu đặt trùng ghế tại cùng thời điểm
 const showtimeLocks = new Map();
 
 async function withShowtimeLock(showtimeId, task) {
@@ -49,7 +48,6 @@ function isValidSeatForRoom(seatCode, room) {
 
 router.get("/ping", (req, res) => res.json({ feature: "bookings" }));
 
-// GET /api/bookings/showtime/:showtimeId - Lấy thông tin suất chiếu + danh sách ghế đã đặt
 router.get("/showtime/:showtimeId", async (req, res) => {
   try {
     const { showtimeId } = req.params;
@@ -81,7 +79,6 @@ router.get("/showtime/:showtimeId", async (req, res) => {
   }
 });
 
-// POST /api/bookings - Đặt vé (chặn đặt trùng, tự tính tiền theo ghế thường/VIP)
 router.post("/", verifyToken, async (req, res) => {
   try {
     const showtimeId = req.body?.showtimeId || req.body?.showtime;
@@ -110,10 +107,10 @@ router.post("/", verifyToken, async (req, res) => {
       return res.status(400).json({ message: "Danh sách ghế không hợp lệ" });
     }
 
-    if (uniqueSeats.length > 10) {
+    if (uniqueSeats.length > 8) {
       return res
         .status(400)
-        .json({ message: "Mỗi lần đặt chỉ được chọn tối đa 10 ghế" });
+        .json({ message: "Mỗi lần đặt chỉ được chọn tối đa 8 ghế" });
     }
 
     const userId = req.user.id || req.user._id;
@@ -149,7 +146,6 @@ router.post("/", verifyToken, async (req, res) => {
         };
       }
 
-      // Kiểm tra ghế đã bị đặt trước đó
       const existingBookings = await Booking.find({
         showtime: showtimeId,
         status: "confirmed",
@@ -172,7 +168,6 @@ router.post("/", verifyToken, async (req, res) => {
         };
       }
 
-      // Tính tổng tiền ở phía server dựa theo hàng VIP của phòng
       const vipRows = new Set(showtime.room.vipRows || []);
       const totalPrice = uniqueSeats.reduce((sum, seat) => {
         const rowLetter = seat[0];
@@ -211,7 +206,6 @@ router.post("/", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/bookings/:id - Xem chi tiết 1 vé đã đặt
 router.get("/:id", verifyToken, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
