@@ -82,7 +82,8 @@ export default function SeatSelectionPage() {
       } catch (err) {
         if (axios.isAxiosError<ErrorResponseData>(err)) {
           setError(
-            err.response?.data?.message || "Không tải được thông tin suất chiếu",
+            err.response?.data?.message ||
+              "Không tải được thông tin suất chiếu",
           );
         } else {
           setError("Không tải được thông tin suất chiếu");
@@ -123,10 +124,11 @@ export default function SeatSelectionPage() {
   }, [loading, showtime, isStarted, confirmedBooking, expired, dispatch]);
 
   useEffect(() => {
-    if (expired && !confirmedBooking) {
-      fetchShowtimeSeats(true);
+    if (expired && !confirmedBooking && showtime) {
+      window.alert("Đã hết thời gian giữ ghế. Bạn sẽ được đưa về trang phim.");
+      navigate(`/movies/${showtime.movie._id}`, { replace: true });
     }
-  }, [expired, confirmedBooking, fetchShowtimeSeats]);
+  }, [expired, confirmedBooking, showtime, navigate]);
 
   const bookedSet = useMemo(() => new Set(bookedSeats), [bookedSeats]);
   const vipRowSet = useMemo(
