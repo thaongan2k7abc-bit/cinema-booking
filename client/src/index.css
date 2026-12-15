@@ -1,58 +1,1462 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap");
+
+/* =========================================================
+   1. BẢNG MÀU CHỦ ĐẠO: XANH LAM ĐẬM - ĐỎ NHUNG - HỒNG RỰC
+   ========================================================= */
+:root {
+  /* 3 màu chủ đạo */
+  --navy-deep: #0f204b; /* Xanh lam đậm chủ đạo */
+  --navy-mid: #1a3578; /* Xanh lam trung tính */
+  --red-cinema: #d91636; /* Đỏ nhung rạp chiếu */
+  --red-hover: #b30e29; /* Đỏ trầm khi nhấn */
+  --pink-vibrant: #ff4d8d; /* Hồng rực làm viền & điểm nhấn */
+  --pink-soft: #ffe3ee; /* Hồng phấn cho nền phụ & nhãn */
+  --pink-tint: #fff0f6; /* Hồng sương nhẹ */
+
+  /* Bề mặt & Nền chế độ Sáng */
+  --bg-page: #fdf3f5;
+  --bg-ambient:
+    radial-gradient(circle at 10% 6%, rgba(15, 32, 75, 0.09), transparent 36%),
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(255, 77, 141, 0.16),
+      transparent 40%
+    );
+  --surface-card: #ffffff;
+  --surface-panel: #fff6fa;
+  --hero-overlay: rgba(253, 243, 245, 0.8);
+
+  /* Chữ & Viền */
+  --heading-color: #0f204b;
+  --ink-main: #1b2438;
+  --ink-muted: #56627a;
+  --meta-color: #d91636;
+  --link-color: #1a3578;
+
+  --border-card: #f3c4d6;
+  --border-strong: #0f204b;
+  --shadow-card:
+    0 10px 26px rgba(15, 32, 75, 0.1), 0 2px 6px rgba(217, 22, 54, 0.06);
+  --shadow-card-hover:
+    0 16px 34px rgba(217, 22, 54, 0.24), 0 4px 12px rgba(15, 32, 75, 0.15);
+
+  /* Ô nhập liệu */
+  --input-bg: #ffffff;
+  --input-text: #0f204b;
+  --input-border: #e5aec3;
+  --placeholder-color: #8c7a86;
+}
+
+/* Chế độ Tối: Xanh Lam Đêm Sâu + Ánh Đỏ & Hồng Rực */
+[data-theme="dark"],
+body.dark-theme {
+  color-scheme: dark;
+  --bg-page: #091124;
+  --bg-ambient:
+    radial-gradient(circle at 12% 8%, rgba(217, 22, 54, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.18), transparent 42%);
+  --surface-card: #111d3b;
+  --surface-panel: #16254b;
+  --hero-overlay: rgba(9, 17, 36, 0.84);
+
+  --pink-soft: rgba(255, 77, 141, 0.2);
+  --pink-tint: rgba(255, 77, 141, 0.12);
+
+  --heading-color: #fff0f6;
+  --ink-main: #eef2ff;
+  --ink-muted: #a6b4d4;
+  --meta-color: #ff7aa8;
+  --link-color: #ff85b3;
+
+  --border-card: rgba(255, 77, 141, 0.34);
+  --border-strong: #ff4d8d;
+  --shadow-card: 0 12px 28px rgba(3, 7, 18, 0.55);
+  --shadow-card-hover: 0 16px 36px rgba(255, 77, 141, 0.3);
+
+  --input-bg: #182952;
+  --input-text: #ffffff;
+  --input-border: #365194;
+  --placeholder-color: #9fb0d6;
+}
+
+/* =========================================================
+   2. THIẾT LẬP CHUNG & KHỬ NỀN TRẮNG GẮT Ở CHẾ ĐỘ TỐI
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  background: #f5f6fa;
-  color: #222;
+  padding: 0;
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  color: var(--ink-main);
+  line-height: 1.6;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 28px 20px;
 }
 
+main.container:has(.hero-wrapper) {
+  max-width: 100%;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", "Be Vietnam Pro", serif;
+  color: var(--heading-color);
+  letter-spacing: 0.2px;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--pink-vibrant);
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--pink-vibrant);
+}
+
+hr {
+  border: none;
+  border-top: 1.5px dashed var(--border-card);
+  margin: 22px 0;
+}
+
+/* Khử nền trắng inline trên mọi khung, form, bảng, hàng khi bật Chế độ tối */
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: #fff"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background:#fff"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: white"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background-color: #fff"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background-color: rgb(255, 255, 255)"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: rgb(255, 255, 255)"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: #f9fafb"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: #f8fafc"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: #f3f4f6"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: #f1f5f9"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: rgb(249, 250, 251)"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: rgb(248, 250, 252)"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: rgb(243, 244, 246)"],
+[data-theme="dark"]
+  main
+  :is(
+    div,
+    form,
+    section,
+    article,
+    aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th
+  )[style*="background: rgb(241, 245, 249)"] {
+  background: var(--surface-card) !important;
+  background-color: var(--surface-card) !important;
+  color: var(--ink-main) !important;
+  border-color: var(--border-card) !important;
+}
+
+[data-theme="dark"] main [style*="color: #111"],
+[data-theme="dark"] main [style*="color: #1f2937"],
+[data-theme="dark"] main [style*="color: #333"],
+[data-theme="dark"] main [style*="color: #555"],
+[data-theme="dark"] main [style*="color: #666"],
+[data-theme="dark"] main [style*="color: rgb(17, 24, 39)"],
+[data-theme="dark"] main [style*="color: rgb(31, 41, 55)"],
+[data-theme="dark"] main [style*="color: rgb(102, 102, 102)"],
+[data-theme="dark"] main [style*="color: rgb(51, 51, 51)"] {
+  color: var(--ink-main) !important;
+}
+
+/* =========================================================
+   3. THANH NAVBAR ĐƠN SẮC XANH LAM ĐẬM (KHÔNG OMBRE)
+   ========================================================= */
 .navbar {
   display: flex;
-  gap: 20px;
   align-items: center;
-  padding: 12px 24px;
-  background: #1f2937;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background-color: #0f204b;
+  border-bottom: 3px solid #ff4d8d;
+  box-shadow: 0 4px 20px rgba(15, 32, 75, 0.26);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand,
+.navbar a:first-child {
+  font-family: "Playfair Display", "Be Vietnam Pro", serif;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  padding: 4px 10px !important;
+  border-left: 4px solid #d91636;
 }
 
 .navbar a {
-  color: #fff;
-  text-decoration: none;
+  color: #fff0f6;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 12px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
-.navbar button {
-  background: transparent;
-  color: #fff;
-  border: 1px solid #fff;
-  border-radius: 4px;
-  padding: 4px 10px;
-  cursor: pointer;
-}
+
+.navbar a:hover,
 .navbar a.active {
-  font-weight: bold;
+  background-color: #d91636;
+  color: #ffffff;
+}
+
+.navbar button {
+  background-color: #ffe3ee;
+  color: #0f204b;
+  border: 1.5px solid #ff4d8d;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar button:hover {
+  background-color: #ff4d8d;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.hamburger-btn {
+  font-size: 20px !important;
+  padding: 6px 14px !important;
+  line-height: 1;
+}
+
+/* =========================================================
+   4. MENU NGĂN KÉO (DRAWER KHI BẤM NÚT 3 GẠCH)
+   ========================================================= */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 17, 36, 0.62);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-menu {
+  width: 290px;
+  height: 100%;
+  background-color: var(--surface-card);
+  border-left: 2px solid var(--pink-vibrant);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: -12px 0 32px rgba(15, 32, 75, 0.35);
+  animation: slideInRight 0.22s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px dashed var(--pink-vibrant);
+  font-family: "Playfair Display", "Be Vietnam Pro", serif;
+  color: var(--heading-color);
+  font-size: 19px;
+}
+
+.drawer-menu a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--ink-main);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.drawer-menu a:hover,
+.drawer-menu a.active {
+  background-color: var(--pink-soft);
+  border-color: var(--pink-vibrant);
+  color: var(--red-cinema);
+  transform: translateX(4px);
+}
+
+[data-theme="dark"] .drawer-menu a:hover,
+[data-theme="dark"] .drawer-menu a.active {
+  color: #ff85b3;
+}
+
+/* =========================================================
+   5. NÚT BẤM (BUTTON) - ĐÈ TRIỆT ĐỂ MỌI NÚT TRẮNG TINH
+   ========================================================= */
+button,
+main button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--pink-vibrant) !important;
+  background: var(--red-cinema) !important;
+  background-color: var(--red-cinema) !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(217, 22, 54, 0.28);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button:hover:not(:disabled),
+main button:hover:not(:disabled) {
+  background: var(--pink-vibrant) !important;
+  background-color: var(--pink-vibrant) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 77, 141, 0.38);
+}
+
+button:active:not(:disabled),
+main button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled,
+main button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Nút phụ Xanh lam đậm viền hồng */
+main button.btn-blue {
+  background: #0f204b !important;
+  background-color: #0f204b !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ff4d8d !important;
+  box-shadow: 0 6px 16px rgba(15, 32, 75, 0.28) !important;
+}
+
+main button.btn-blue:hover:not(:disabled) {
+  background: #1a3578 !important;
+  background-color: #1a3578 !important;
+  box-shadow: 0 10px 22px rgba(255, 77, 141, 0.32) !important;
+}
+
+/* Nút thao tác trong bảng Admin (Sửa: Xanh lam đậm, Xóa: Đỏ nhung) */
+main td button {
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+  background: #0f204b !important;
+  background-color: #0f204b !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ff4d8d !important;
+}
+
+main td button:last-child {
+  background: var(--red-cinema) !important;
+  background-color: var(--red-cinema) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--pink-vibrant) !important;
+}
+
+main td button:hover:not(:disabled) {
+  background: var(--pink-vibrant) !important;
+  background-color: var(--pink-vibrant) !important;
+  color: #ffffff !important;
+}
+
+main td button + button {
+  margin-left: 8px;
+}
+
+/* =========================================================
+   6. FORM, INPUT & BẢNG QUẢN TRỊ (THẲNG HÀNG KHI CO GIÃN)
+   ========================================================= */
+div:not(.review-form):has(> input):has(> select) {
+  background-color: var(--surface-panel);
+  border: 1.5px solid var(--border-card);
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+form {
+  background-color: var(--surface-card) !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  color: var(--ink-main);
+}
+
+label {
+  font-weight: 700;
+  color: var(--heading-color) !important;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+textarea {
+  border-radius: 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+select option {
+  background-color: var(--surface-card);
+  color: var(--ink-main);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--pink-vibrant);
+  box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.24);
+}
+
+/* Khung bao bảng tự cuộn ngang mượt mà khi thu nhỏ màn hình */
+main div:has(> table) {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 18px;
+}
+
+/* Giữ cấu trúc bảng chuẩn ở mọi kích thước để các ô luôn thẳng hàng nhau */
+main table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 640px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background-color: var(--surface-card) !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-top: 14px;
+}
+
+main thead {
+  display: table-header-group !important;
+}
+
+main tbody {
+  display: table-row-group !important;
+}
+
+main tr {
+  display: table-row !important;
+  background-color: var(--surface-card) !important;
+}
+
+main th {
+  display: table-cell !important;
+  background-color: #0f204b !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  border-bottom: 2px solid #ff4d8d !important;
+}
+
+main td {
+  display: table-cell !important;
+  padding: 14px 16px !important;
+  vertical-align: middle !important;
+  border-bottom: 1px dashed var(--border-card) !important;
+  background-color: var(--surface-card) !important;
+  color: var(--ink-main) !important;
+}
+
+/* Ép ô cuối (chứa nút Sửa/Xóa) giữ đúng chiều cao bằng các ô còn lại trên hàng */
+main td:last-child {
+  white-space: nowrap !important;
+  text-align: right;
+}
+
+main tr:last-child td {
+  border-bottom: none !important;
+}
+
+main tbody tr:hover td {
+  background-color: var(--pink-tint) !important;
+}
+
+[data-theme="dark"] main tbody tr:hover td {
+  background-color: var(--surface-panel) !important;
+}
+
+/* Thanh liên kết điều hướng nhanh trong khu vực Admin (/admin) */
+main a[href^="/admin"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-card);
+  color: var(--heading-color);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(15, 32, 75, 0.06);
+  transition: all 0.2s ease;
+}
+
+main a[href^="/admin"]:hover,
+main a[href^="/admin"].active {
+  background-color: var(--red-cinema);
+  border-color: var(--pink-vibrant);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   7. CARD PHIM & NHÃN TRẠNG THÁI (HỒNG SÁNG / XANH LÁ SÁNG)
+   ========================================================= */
+div:has(
+  > a
+    > div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+),
+div:has(
+  > div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+) {
+  align-items: stretch !important;
+}
+
+a:has(
+  > div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+) {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"] {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  height: 100% !important;
+  background-color: var(--surface-card) !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-card) !important;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease !important;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+  img {
+  width: 100% !important;
+  height: 300px !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid var(--pink-vibrant) !important;
+  flex-shrink: 0 !important;
+  display: block;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+  > div {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 16px !important;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+  > div
+  > :first-child {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  color: var(--heading-color) !important;
+  line-height: 1.38 !important;
+  min-height: 2.76em !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+  > div
+  > :nth-child(2) {
+  color: var(--ink-muted) !important;
+  line-height: 1.4 !important;
+  min-height: 2.8em !important;
+  margin-bottom: 12px !important;
+}
+
+.movie-status-badge,
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]
+  > div
+  > :last-child {
+  margin-top: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: flex-start !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 4px 13px !important;
+  border-radius: 999px !important;
+  letter-spacing: 0.2px;
+}
+
+/* Sắp chiếu: Màu hồng sáng */
+.movie-status-badge.is-coming-soon {
+  background-color: #ffe3ee !important;
+  color: #e11d48 !important;
+  border: 1.5px solid #ff4d8d !important;
+}
+
+[data-theme="dark"] .movie-status-badge.is-coming-soon {
+  background-color: rgba(255, 77, 141, 0.16) !important;
+  color: #ff85b3 !important;
+  border: 1.5px solid #ff4d8d !important;
+}
+
+/* Đang chiếu: Màu xanh lá sáng */
+.movie-status-badge.is-now-showing {
+  background-color: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1.5px solid #22c55e !important;
+}
+
+[data-theme="dark"] .movie-status-badge.is-now-showing {
+  background-color: rgba(34, 197, 94, 0.16) !important;
+  color: #4ade80 !important;
+  border: 1.5px solid #4ade80 !important;
+}
+
+div[style*="221, 221, 221"][style*="border-radius: 8px"][style*="overflow: hidden"]:hover {
+  transform: translateY(-6px) !important;
+  opacity: 0.9 !important;
+  border-color: var(--pink-vibrant) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+/* =========================================================
+   8. TRANG CHỦ POSTER LƯỚT NGANG, NỀN MỜ & ĐÁNH GIÁ
+   ========================================================= */
+.hero-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 64px);
+}
+
+.hero-blurred-bg {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(30px) saturate(1.4);
+  opacity: 0.36;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--pink-soft);
+  color: var(--red-cinema);
+  border: 1.5px solid var(--pink-vibrant);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+[data-theme="dark"] .hero-badge {
+  color: #ff85b3;
+}
+
+.hero-title {
+  margin: 10px 0 6px;
+  font-size: 32px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hero-meta {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--meta-color);
+}
+
+.hero-desc-wrap {
+  margin-bottom: 14px;
+  max-width: 680px;
+}
+
+.hero-desc {
+  margin: 0 0 6px;
+  color: var(--ink-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-desc.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+main button.btn-read-more {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--red-cinema) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
   text-decoration: underline;
-}
-/* Chế độ tối */
-[data-theme="dark"] body {
-  background: #0a0905;
+  text-underline-offset: 3px;
 }
 
-[data-theme="dark"] #root {
-  filter: invert(1) hue-rotate(180deg);
+[data-theme="dark"] main button.btn-read-more {
+  color: #ff85b3 !important;
 }
 
-/* Đảo ngược lần nữa để ảnh, video, trailer và thanh điều hướng giữ màu gốc */
-[data-theme="dark"] #root img,
-[data-theme="dark"] #root video,
-[data-theme="dark"] #root iframe,
-[data-theme="dark"] #root .navbar {
-  filter: invert(1) hue-rotate(180deg);
+main button.btn-read-more:hover {
+  background: transparent !important;
+  color: var(--pink-vibrant) !important;
+  transform: none !important;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+main .hero-arrows button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: var(--pink-soft) !important;
+  background-color: var(--pink-soft) !important;
+  color: var(--red-cinema) !important;
+  border: 1.5px solid var(--border-card) !important;
+  box-shadow: 0 2px 8px rgba(15, 32, 75, 0.08);
+  transition: all 0.2s ease;
+}
+
+[data-theme="dark"] main .hero-arrows button,
+body.dark-theme main .hero-arrows button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ff85b3 !important;
+  border-color: rgba(255, 77, 141, 0.35) !important;
+  box-shadow: none;
+}
+
+main .hero-arrows button:hover:not(:disabled) {
+  background: var(--pink-vibrant) !important;
+  background-color: var(--pink-vibrant) !important;
+  color: #ffffff !important;
+  border-color: var(--pink-vibrant) !important;
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(255, 77, 141, 0.3);
+}
+
+.poster-carousel {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 14px 6px 24px;
+  scroll-behavior: smooth;
+}
+
+.poster-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.poster-carousel::-webkit-scrollbar-thumb {
+  background-color: var(--pink-vibrant);
+  border-radius: 999px;
+}
+
+a.poster-slide {
+  display: block;
+  flex: 0 0 215px;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.78;
+  transform: scale(0.95);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+a.poster-slide:hover,
+a.poster-slide.active {
+  opacity: 1;
+  transform: scale(1.04) translateY(-4px);
+  border-color: var(--pink-vibrant);
+  box-shadow: var(--shadow-card-hover);
+}
+
+a.poster-slide img {
+  width: 100%;
+  height: 295px;
+  object-fit: cover;
+  border-radius: 0;
+  border-bottom: 2px solid var(--pink-vibrant);
+  display: block;
+}
+
+.poster-slide-caption {
+  padding: 12px;
+}
+
+.poster-slide-title {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--heading-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poster-slide-sub {
+  font-size: 12px;
+  color: var(--pink-vibrant);
+  font-weight: 700;
+}
+
+/* =========================================================
+   9. TRANG CHI TIẾT PHIM (/movies/:id) & VÉ CỦA TÔI (/my-tickets)
+   ========================================================= */
+main iframe {
+  width: 100%;
+  max-width: 780px;
+  border-radius: 18px;
+  border: 2px solid var(--pink-vibrant);
+  box-shadow: var(--shadow-card);
+}
+
+main img[alt]:not(.hero-blurred-bg) {
+  border-radius: 18px;
+  border: 2px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+
+div[style*="border: 1px solid"][style*="padding"] {
+  background-color: var(--surface-card) !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+div[style*="border: 1px solid"][style*="padding"]:hover {
+  border-color: var(--pink-vibrant) !important;
+}
+
+main div[style*="border-radius"][style*="border: 1px solid"]:has(button) {
+  border-left: 5px solid var(--red-cinema) !important;
+}
+
+/* =========================================================
+   10. GHI ĐÈ ĐỒNG BỘ TRANG CHỌN GHẾ (CHỈ QUA index.css)
+   ========================================================= */
+main .booking-page .booking-back {
+  color: var(--link-color) !important;
+  font-weight: 700;
+}
+
+main .booking-page .booking-back:hover {
+  color: var(--pink-vibrant) !important;
+}
+
+main .booking-page .booking-header,
+main .booking-page .seat-map-card,
+main .booking-page .summary-card,
+main .booking-page .booking-success-card {
+  background-color: var(--surface-card) !important;
+  border: 1.5px solid var(--border-card) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--ink-main) !important;
+}
+
+main .booking-page .booking-header h2,
+main .booking-page .summary-card h3 {
+  color: var(--heading-color) !important;
+}
+
+main .booking-page .summary-card h3 {
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed var(--border-card);
+}
+
+main .booking-page .booking-meta {
+  color: var(--ink-muted) !important;
+}
+
+main .booking-page .booking-meta strong {
+  color: var(--meta-color) !important;
+}
+
+main .booking-page .countdown-box {
+  background-color: var(--pink-soft) !important;
+  border: 1.5px solid var(--pink-vibrant) !important;
+  border-radius: 16px !important;
+  color: var(--heading-color) !important;
+}
+
+main .booking-page .countdown-label {
+  color: var(--ink-muted) !important;
+}
+
+main .booking-page .countdown-time {
+  color: var(--red-cinema) !important;
+}
+
+[data-theme="dark"] main .booking-page .countdown-time {
+  color: #ff85b3 !important;
+}
+
+main .booking-page .countdown-box.warning {
+  background-color: rgba(217, 22, 54, 0.16) !important;
+  border-color: var(--red-cinema) !important;
+}
+
+main .booking-page .screen-bar {
+  background: #0f204b !important;
+  border-bottom: 3px solid #ff4d8d !important;
+  box-shadow: 0 8px 20px rgba(255, 77, 141, 0.24) !important;
+  color: #ffffff !important;
+  border-radius: 8px 8px 26px 26px !important;
+}
+
+main .booking-page .row-label {
+  color: var(--ink-muted) !important;
+}
+
+main .booking-page .seat-btn {
+  width: 40px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--input-border) !important;
+  background: var(--surface-panel) !important;
+  background-color: var(--surface-panel) !important;
+  color: var(--heading-color) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+main .booking-page .seat-btn:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  border-color: var(--pink-vibrant) !important;
+  background: var(--pink-soft) !important;
+  background-color: var(--pink-soft) !important;
+  color: var(--red-cinema) !important;
+  box-shadow: 0 4px 10px rgba(255, 77, 141, 0.25) !important;
+}
+
+[data-theme="dark"] main .booking-page .seat-btn:hover:not(:disabled) {
+  color: #ff85b3 !important;
+}
+
+main .booking-page .seat-btn.vip {
+  background: #fffbeb !important;
+  background-color: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #b45309 !important;
+}
+
+[data-theme="dark"] main .booking-page .seat-btn.vip {
+  background: #28213b !important;
+  background-color: #28213b !important;
+  border-color: #fbbf24 !important;
+  color: #fde68a !important;
+}
+
+main .booking-page .seat-btn.selected {
+  background: var(--red-cinema) !important;
+  background-color: var(--red-cinema) !important;
+  border-color: var(--pink-vibrant) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(217, 22, 54, 0.38) !important;
+}
+
+main .booking-page .seat-btn.booked {
+  background: #e2e8f0 !important;
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] main .booking-page .seat-btn.booked {
+  background: #0b1326 !important;
+  background-color: #0b1326 !important;
+  border-color: #1e2e54 !important;
+  color: #475569 !important;
+}
+
+main .booking-page .seat-legend {
+  border-top: 1.5px dashed var(--border-card) !important;
+  color: var(--ink-main) !important;
+}
+
+main .booking-page .legend-box {
+  border-radius: 6px !important;
+  border-color: var(--input-border) !important;
+  background-color: var(--surface-panel) !important;
+}
+
+main .booking-page .legend-box.vip {
+  background-color: #fffbeb !important;
+  border-color: #f59e0b !important;
+}
+
+[data-theme="dark"] main .booking-page .legend-box.vip {
+  background-color: #28213b !important;
+  border-color: #fbbf24 !important;
+}
+
+main .booking-page .legend-box.selected {
+  background-color: var(--red-cinema) !important;
+  border-color: var(--pink-vibrant) !important;
+}
+
+main .booking-page .legend-box.booked {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] main .booking-page .legend-box.booked {
+  background-color: #0b1326 !important;
+  border-color: #1e2e54 !important;
+}
+
+main .booking-page .summary-row {
+  align-items: center !important;
+  border-bottom: 1px dashed var(--border-card) !important;
+  color: var(--ink-main) !important;
+}
+
+main .booking-page .summary-row > span:first-child {
+  color: var(--ink-muted) !important;
+  font-weight: 600 !important;
+}
+
+main .booking-page .summary-row strong {
+  color: var(--heading-color) !important;
+  font-weight: 700 !important;
+}
+
+main .booking-page .summary-row.total {
+  border-bottom: none !important;
+  border-top: 2px solid var(--pink-vibrant) !important;
+  color: var(--red-cinema) !important;
+}
+
+[data-theme="dark"] main .booking-page .summary-row.total {
+  color: #ff85b3 !important;
+}
+
+main .booking-page .selected-tags > span:not(.seat-tag) {
+  color: var(--ink-muted) !important;
+  font-style: italic;
+}
+
+main .booking-page .seat-tag {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background-color: var(--pink-soft) !important;
+  border: 1px solid var(--pink-vibrant) !important;
+  color: var(--red-cinema) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] main .booking-page .seat-tag {
+  color: #ff85b3 !important;
+}
+
+main .booking-page .seat-tag.vip {
+  background-color: #fef3c7 !important;
+  border-color: #f59e0b !important;
+  color: #b45309 !important;
+}
+
+[data-theme="dark"] main .booking-page .seat-tag.vip {
+  background-color: rgba(251, 191, 36, 0.18) !important;
+  border-color: #fbbf24 !important;
+  color: #fde68a !important;
+}
+
+main .booking-page .btn-primary {
+  background: var(--red-cinema) !important;
+  background-color: var(--red-cinema) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 16px rgba(217, 22, 54, 0.32) !important;
+}
+
+main .booking-page .btn-primary:hover:not(:disabled) {
+  background: var(--pink-vibrant) !important;
+  background-color: var(--pink-vibrant) !important;
+}
+
+main .booking-page .btn-secondary {
+  background: #0f204b !important;
+  background-color: #0f204b !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ff4d8d !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 12px rgba(15, 32, 75, 0.22) !important;
+}
+
+main .booking-page .btn-secondary:hover:not(:disabled) {
+  background: #1a3578 !important;
+  background-color: #1a3578 !important;
+}
+
+/* =========================================================
+   11. RESPONSIVE CHO TABLET & MOBILE
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  a.poster-slide {
+    flex: 0 0 165px;
+  }
+
+  a.poster-slide img {
+    height: 230px;
+  }
 }
