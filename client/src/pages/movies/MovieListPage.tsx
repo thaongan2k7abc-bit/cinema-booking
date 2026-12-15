@@ -380,52 +380,6 @@ export default function MovieListPage() {
                 </Link>
               ))}
             </div>
-
-            {/* Đánh giá & bình luận khán giả */}
-            <div
-              className="reviews-box"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-            >
-              <div className="reviews-header">
-                <h3>⭐ Đánh giá từ khán giả cho "{activeMovie.title}"</h3>
-                <span className="reviews-count">
-                  {currentReviews.length} bình luận
-                </span>
-              </div>
-
-              <form onSubmit={handleAddReview} className="review-form">
-                <select
-                  value={newRating}
-                  onChange={(e) => setNewRating(Number(e.target.value))}
-                  aria-label="Chọn số sao"
-                >
-                  <option value={5}>⭐⭐⭐⭐⭐ (5/5)</option>
-                  <option value={4}>⭐⭐⭐⭐ (4/5)</option>
-                  <option value={3}>⭐⭐⭐ (3/5)</option>
-                </select>
-                <input
-                  type="text"
-                  placeholder={`Viết cảm nhận của bạn về "${activeMovie.title}"...`}
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                />
-                <button type="submit">Gửi đánh giá</button>
-              </form>
-
-              <div className="reviews-grid">
-                {currentReviews.map((rev) => (
-                  <div key={rev.id} className="review-item">
-                    <div className="review-item-top">
-                      <strong>{rev.user}</strong>
-                      <span>{"⭐".repeat(rev.rating)}</span>
-                    </div>
-                    <p className="review-item-text">"{rev.comment}"</p>
-                    <small className="review-item-date">{rev.date}</small>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
       )}
