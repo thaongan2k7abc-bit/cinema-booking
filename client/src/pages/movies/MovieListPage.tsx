@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
-const API = "http://localhost:5000/api/movies";
+const API = "/api/movies";
 
 interface Movie {
   _id: string;
@@ -12,56 +12,6 @@ interface Movie {
   status?: string;
   description?: string;
 }
-
-interface Review {
-  id: number;
-  user: string;
-  rating: number;
-  comment: string;
-  date: string;
-}
-
-const SAMPLE_REVIEWS: Record<number, Review[]> = {
-  0: [
-    {
-      id: 1,
-      user: "Minh Anh",
-      rating: 5,
-      comment: "Hình ảnh mãn nhãn, âm thanh rạp nghe cực đã!",
-      date: "Hôm qua",
-    },
-    {
-      id: 2,
-      user: "Quốc Bảo",
-      rating: 4,
-      comment: "Mạch phim cuốn từ đầu đến cuối, rất đáng xem cuối tuần.",
-      date: "2 ngày trước",
-    },
-    {
-      id: 3,
-      user: "Thanh Ngân",
-      rating: 5,
-      comment: "Diễn xuất tự nhiên, đoạn kết bất ngờ.",
-      date: "3 ngày trước",
-    },
-  ],
-  1: [
-    {
-      id: 4,
-      user: "Hoàng Nam",
-      rating: 5,
-      comment: "Góc quay đẹp xuất sắc, nhạc phim chạm cảm xúc.",
-      date: "Hôm nay",
-    },
-    {
-      id: 5,
-      user: "Lan Chi",
-      rating: 4,
-      comment: "Phim nhẹ nhàng nhưng đọng lại nhiều suy nghĩ.",
-      date: "2 ngày trước",
-    },
-  ],
-};
 
 function useDebounce<T>(value: T, delay = 300) {
   const [debounced, setDebounced] = useState(value);
@@ -80,9 +30,6 @@ export default function MovieListPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [descExpanded, setDescExpanded] = useState(false);
-  const [reviewsMap, setReviewsMap] = useState<Record<string, Review[]>>({});
-  const [newComment, setNewComment] = useState("");
-  const [newRating, setNewRating] = useState(5);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   // State cho phần Danh sách phim & bộ lọc bên dưới
@@ -105,7 +52,7 @@ export default function MovieListPage() {
       .then(setGenres)
       .catch(() => {});
 
-    // Lấy toàn bộ phim và trộn xen kẽ Sắp chiếu + Đang chiếu (đảo ngược) để không trùng 6 phim đầu bên dưới
+    // Lấy toàn bộ phim và trộn xen kẽ Sắp chiếu + Đang chiếu để không trùng 6 phim đầu bên dưới
     fetch(API)
       .then((r) => (r.ok ? r.json() : []))
       .then((data: Movie[]) => {
@@ -181,7 +128,7 @@ export default function MovieListPage() {
     }
   };
 
-  // Tự động lướt ngang sau mỗi 3.5 giây (chỉ tạm dừng khi rê chuột vào dải poster/bình luận hoặc đang mở đọc tóm tắt)
+  // Tự động lướt ngang sau mỗi 3.5 giây
   useEffect(() => {
     if (isPaused || descExpanded || heroList.length <= 1) return;
 
@@ -215,35 +162,12 @@ export default function MovieListPage() {
     scrollToCard(activeIndex === heroList.length - 1 ? 0 : activeIndex + 1);
   };
 
-  const activeMovieId = activeMovie?._id || String(activeIndex);
-  const currentReviews =
-    reviewsMap[activeMovieId] ||
-    SAMPLE_REVIEWS[activeIndex % 2] ||
-    SAMPLE_REVIEWS[0];
-
-  const handleAddReview = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newComment.trim()) return;
-    const added: Review = {
-      id: Date.now(),
-      user: "Khán giả rạp",
-      rating: newRating,
-      comment: newComment.trim(),
-      date: "Vừa xong",
-    };
-    setReviewsMap((prev) => ({
-      ...prev,
-      [activeMovieId]: [added, ...currentReviews],
-    }));
-    setNewComment("");
-  };
-
   const hasLongDescription = (activeMovie?.description?.length ?? 0) > 110;
 
   return (
     <div>
       {/* =========================================================
-          PHẦN 1: MỞ ĐẦU PHIM NỔI BẬT (TỰ LƯỚT + NỀN MỜ + ĐÁNH GIÁ)
+          PHẦN 1: MỞ ĐẦU PHIM NỔI BẬT
          ========================================================= */}
       {activeMovie && (
         <section className="hero-wrapper">
