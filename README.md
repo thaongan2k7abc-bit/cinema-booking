@@ -1,6 +1,6 @@
 # Web đặt vé xem phim (Cinema Booking)
 
-Bài tập lớn cuối kỳ môn Lập trình Web (LTW) – Nhóm `<MãNhóm>`.
+Bài tập lớn cuối kỳ môn Lập trình Web (LTW) – Nhóm 02.
 
 Ứng dụng cho phép xem phim, chọn ghế, đặt vé, hủy vé; quản trị viên quản lý phim, phòng chiếu, suất chiếu và xem thống kê doanh thu.
 
