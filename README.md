@@ -115,7 +115,7 @@ Có thể tự đăng ký thêm tài khoản thành viên ở trang `/register`.
 | Bùi Ánh Quyên                  | Danh sách phim, tìm kiếm, lọc, chi tiết phim; viết báo cáo                      |
 | Nguyễn Thị Minh Anh            | Lịch sử vé và hủy vé; thiết kế lại giao diện                                    |
 | Đào Ngọc Quỳnh Anh             | Chọn ghế và đặt vé; quay video demo                                             |
-| Nguyễn Văn Thăng               | Quản trị và thống kê doanh thu (xem ghi chú ở dòng trưởng nhóm)                 |
+| Nguyễn Văn Thăng               | Quản trị và thống kê doanh thu             |
 
 Chi tiết đóng góp của từng người xem lịch sử commit và Pull Request trên GitHub.
 
